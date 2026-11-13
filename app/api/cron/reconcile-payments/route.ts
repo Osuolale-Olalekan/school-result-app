@@ -56,8 +56,17 @@ async function fetchSuccessful(since: Date): Promise<PsTx[]> {
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.CRON_SECRET;
-  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!secret) {
+    return NextResponse.json(
+      { error: "CRON_SECRET is not set on this deployment" },
+      { status: 500 },
+    );
+  }
+  if (request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json(
+      { error: "Unauthorized", secretLength: secret.length },
+      { status: 401 },
+    );
   }
 
   try {
