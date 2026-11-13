@@ -22,6 +22,7 @@ export interface IUserDocument extends Document {
   updatedAt: Date;
 }
 
+
 const UserSchema = new Schema<IUserDocument>(
   {
     surname: { type: String, required: true, trim: true },
