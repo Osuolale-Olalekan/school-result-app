@@ -4,6 +4,7 @@ import UserModel from "./User";
 
 export interface IStudentDocument extends Document {
   admissionNumber: string;
+  previousAdmissionNumbers?: string[];
   admissionDate: Date;
   dateOfBirth: Date;
   gender: "male" | "female";
@@ -28,6 +29,7 @@ export interface IStudentDocument extends Document {
 const StudentSchema = new Schema<IStudentDocument>(
   {
     admissionNumber: { type: String, required: true, unique: true, uppercase: true, trim: true },
+    previousAdmissionNumbers: { type: [String], default: [] },
     admissionDate: { type: Date, required: true },
     dateOfBirth: { type: Date, required: true },
     gender: { type: String, enum: ["male", "female"], required: true },

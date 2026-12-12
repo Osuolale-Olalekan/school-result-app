@@ -48,9 +48,16 @@ if (loginType === "parent") {
     // Lookup via child's admission number
     const StudentModel = (await import("@/models/Student")).default;
 
+    // const student = await StudentModel.findOne({
+    //   admissionNumber: admissionNumber.toUpperCase(),
+    // }).lean();
+
     const student = await StudentModel.findOne({
-      admissionNumber: admissionNumber.toUpperCase(),
-    }).lean();
+  $or: [
+    { admissionNumber: admissionNumber.toUpperCase() },
+    { previousAdmissionNumbers: admissionNumber.toUpperCase() },
+  ],
+}).lean();
 
     if (!student) return null;
 
@@ -109,10 +116,17 @@ if (loginType === "parent") {
   let student;
 
   if (admissionNumber) {
+    // student = await StudentModel.findOne({
+    //   admissionNumber: admissionNumber.toUpperCase(),
+    //   studentStatus: "active",
+    // }).lean();
     student = await StudentModel.findOne({
-      admissionNumber: admissionNumber.toUpperCase(),
-      studentStatus: "active",
-    }).lean();
+  $or: [
+    { admissionNumber: admissionNumber.toUpperCase() },
+    { previousAdmissionNumbers: admissionNumber.toUpperCase() },
+  ],
+  studentStatus: "active",
+}).lean();
   } else if (email) {
     student = await StudentModel.findOne({
       email: email.toLowerCase(),
